@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerraCell: one sealed chamber, one photon, seven physical domains</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 880px; margin: 0 auto; padding: 24px; line-height: 1.5; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 1.6em; }
+  h2 { font-size: 1.2em; margin-top: 2em; border-top: 1px solid #ddd; padding-top: 1em; }
+  .sim { background: #fff3cd; border: 1px solid #d9a400; padding: 10px 14px; border-radius: 6px; font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; font-size: 0.92em; }
+  th { background: #f2f2f2; }
+  img { max-width: 100%; height: auto; border: 1px solid #ddd; }
+  .controls label { display: block; margin: 10px 0 4px; }
+  .controls input[type=range] { width: 100%; }
+  canvas { border: 1px solid #ccc; width: 100%; height: 220px; }
+  .pass { color: #0a6b1f; font-weight: bold; }
+  .note { color: #555; font-size: 0.92em; }
+  code { background: #f2f2f2; padding: 1px 5px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>TerraCell</h1>
+<p>One sealed chamber, one photon, seven physical domains: optical,
+thermal, acoustic, magnetic, gaseous, mechanical, and biological, with
+one unified theorem stack, one named instrument map, one HDF5 log, and
+one analysis stack that fits every coupling coefficient with a
+bootstrap confidence interval.</p>
+
+<p class="sim">SIMULATED DATA. Every number on this page comes from the
+TerraCell simulator or from fits of simulated data. There is no chamber
+yet, no real photon measurement, and no measured efficiency claim here.
+The source article's efficiency figures (61.8 percent, 12.7 percent,
+about 92 percent) are internally inconsistent and UNPROVEN; none of
+them appears on this page.</p>
+
+<h2>Recorded demo run (seed 0)</h2>
+<p class="note">Protocol: baseline 0-0.10 s, lamp ramp 0.10-0.20 s, steady
+illumination 0.20-0.50 s, 1 kHz modulation 0.50-0.60 s, magnetic field
+sweep 0.60-0.70 s, cooldown 0.70-0.80 s. Optical power 10.0 W,
+absorptivity 0.85, heat capacity 0.020 J/K, loss 0.250 W/K, field max
+0.050 T. Run time: simulate 0.58 s, analyze 5.10 s, verify 0.91 s.</p>
+
+<table>
+<tr><th>Quantity</th><th>Estimate</th><th>95% bootstrap CI</th><th>Simulator input</th><th>Recovered</th></tr>
+<tr><td>Effective thermal absorptivity alpha</td><td>0.817459</td><td>0.817208 to 0.817727</td><td>0.818933</td><td class="pass">yes</td></tr>
+<tr><td>Gruneisen parameter Gamma</td><td>0.499946</td><td>0.499788 to 0.500086</td><td>0.5</td><td class="pass">yes</td></tr>
+<tr><td>Lorentz coupling k_lorentz (N/K/T)</td><td>1.00193e-06</td><td>9.92945e-07 to 1.01308e-06</td><td>1e-06</td><td class="pass">yes</td></tr>
+<tr><td>dkH/dT (mg/L/K)</td><td>-0.0193811</td><td>-0.0229821 to -0.0166556</td><td>-0.02</td><td class="pass">yes</td></tr>
+<tr><td>nR/V (Pa/K)</td><td>332.539</td><td>332.447 to 332.624</td><td>332.579</td><td class="pass">yes</td></tr>
+<tr><td>Verdet constant V (rad/T/m)</td><td>5</td><td>5 to 5</td><td>5</td><td class="pass">yes</td></tr>
+<tr><td>dn/dc_s (s/m)</td><td>-0.000166667</td><td>-0.000166667 to -0.000166667</td><td>-0.000166667</td><td class="pass">yes</td></tr>
+</table>
+
+<p>Verification protocol: <span class="pass">PASS</span>, all seven
+steps. Phase coherence gamma 0.912. Simulated loop efficiency 0.8461,
+computed from the simulator's own energy partition, not a measurement.
+Energy ledger closes with relative error 4.34e-05 (tolerance 1e-3).
+Controls: dark PASS, no-absorber PASS, no-field PASS, no-organism PASS.</p>
+
+<p class="note">Directionality: optical to thermal, Granger p = 1.1e-243,
+direction found. Thermal to acoustic, Granger p = 0.51, direction not
+found: the acoustic signal is driven by the modulated optical power,
+not by the slow temperature series, so at millisecond lags temperature
+carries no predictive power over the acoustic envelope. That is a
+measured result on simulated data, not a defect in the test.</p>
+
+<h2>Recorded channels</h2>
+<img src="channels.png" alt="Recorded simulated channels: optical power and temperature, acoustic and lock-in, magnetic field and displacement, dissolved oxygen and CO2">
+<h2>Coupling-coefficient recovery</h2>
+<img src="fits.png" alt="Fitted coupling coefficients divided by simulator inputs, with bootstrap intervals, all near 1.0">
+
+<h2>Try it in your browser (simplified model, simulated)</h2>
+<p class="note">This mini simulator runs the same governing equations as
+the Python package, reduced to the thermal step response and the
+photoacoustic amplitude, in your browser. It is a simplified model for
+illustration, not the full package. Drag the sliders and the curves
+update.</p>
+<div class="controls">
+<label>Optical power (W): <span id="p-label">10.0</span>
+<input type="range" id="p-slider" min="0" max="20" step="0.5" value="10"></label>
+<label>Absorptivity: <span id="a-label">0.85</span>
+<input type="range" id="a-slider" min="0" max="1" step="0.05" value="0.85"></label>
+<label>Modulation depth: <span id="m-label">0.9</span>
+<input type="range" id="m-slider" min="0" max="1" step="0.1" value="0.9"></label>
+</div>
+<canvas id="plot" width="860" height="220"></canvas>
+<p id="readout" class="note"></p>
+<script>
+(function () {
+  var canvas = document.getElementById('plot');
+  var ctx = canvas.getContext('2d');
+  var pSlider = document.getElementById('p-slider');
+  var aSlider = document.getElementById('a-slider');
+  var mSlider = document.getElementById('m-slider');
+  var C = 0.02, kLoss = 0.25, T_amb = 293.15, gamma = 0.5, beta = 2e-4, paCoupling = 2e4;
+  function draw() {
+    var P = parseFloat(pSlider.value);
+    var alpha = parseFloat(aSlider.value);
+    var mod = parseFloat(mSlider.value);
+    document.getElementById('p-label').textContent = P.toFixed(1);
+    document.getElementById('a-label').textContent = alpha.toFixed(2);
+    document.getElementById('m-label').textContent = mod.toFixed(1);
+    var Pabs = alpha * P;
+    var rise = Pabs / kLoss;
+    var tau = C / kLoss;
+    var paAmp = gamma * beta * Pabs * paCoupling;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#999';
+    ctx.strokeRect(40, 10, canvas.width - 60, canvas.height - 50);
+    // Temperature curve: ramp 0.1-0.2 s, steady to 0.5 s, cooldown after 0.7 s.
+    ctx.strokeStyle = '#c0392b';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    var T = T_amb;
+    for (var i = 0; i <= 800; i++) {
+      var t = i / 1000;
+      var lamp = 0;
+      if (t >= 0.1 && t < 0.2) lamp = (t - 0.1) / 0.1;
+      else if (t >= 0.2 && t < 0.7) lamp = 1;
+      var dTdt = (Pabs * lamp - kLoss * (T - T_amb)) / C;
+      T += dTdt * 0.001;
+      var x = 40 + (t / 0.8) * (canvas.width - 60);
+      var y = canvas.height - 40 - ((T - T_amb) / 40) * (canvas.height - 60);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#c0392b';
+    ctx.font = '13px sans-serif';
+    ctx.fillText('Sample temperature rise (K), 0 to 40 K scale', 48, 28);
+    ctx.fillStyle = '#1a5276';
+    ctx.fillText('Photoacoustic amplitude at full power: ' + paAmp.toFixed(1) + ' Pa', 48, 48);
+    document.getElementById('readout').textContent =
+      'Steady temperature rise ' + rise.toFixed(1) + ' K, time constant ' +
+      tau.toFixed(3) + ' s, absorbed power ' + Pabs.toFixed(2) +
+      ' W, photoacoustic amplitude ' + paAmp.toFixed(1) +
+      ' Pa (modulation depth ' + mod.toFixed(1) + '). SIMULATED.';
+  }
+  pSlider.addEventListener('input', draw);
+  aSlider.addEventListener('input', draw);
+  mSlider.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+<h2>Run it yourself</h2>
+<pre><code>git clone https://github.com/Frozen-In-Flames/terracell
+cd terracell
+pip install -r requirements.txt
+pip install -e .
+sh demo/run_demo.sh</code></pre>
+<p class="note">Full build report with Claims, Implications, Methods, and Proofs:
+<a href="https://github.com/Frozen-In-Flames/terracell/blob/main/BUILD-REPORT.md">BUILD-REPORT.md</a>.
+Source: <a href="https://github.com/Frozen-In-Flames/terracell">github.com/Frozen-In-Flames/terracell</a>.
+License: Apache-2.0.</p>
+</body>
+</html>

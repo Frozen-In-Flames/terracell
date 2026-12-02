@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terracell"
+version = "1.0.0"
+description = "One sealed chamber, one photon, seven physical domains: a photon-through-domains simulator, instrument models, HDF5 logging, and a coupling-coefficient analysis stack with a closed-loop verification protocol. All outputs are simulated."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Aries Hilton" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.21",
+    "h5py>=3.0",
+]
+keywords = ["photon", "energy-transduction", "photoacoustic", "hdf5", "simulation"]
+
+[project.optional-dependencies]
+analysis = ["scipy>=1.9", "matplotlib>=3.5"]
+causality = ["statsmodels>=0.14"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+terracell = "terracell.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Frozen-In-Flames/terracell"
+Repository = "https://github.com/Frozen-In-Flames/terracell"
+
+[tool.setuptools.packages.find]
+include = ["terracell*"]

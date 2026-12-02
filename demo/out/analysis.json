@@ -1,0 +1,165 @@
+{
+  "simulated": true,
+  "fits": [
+    {
+      "name": "thermal",
+      "quantity": "effective thermal absorptivity alpha",
+      "estimate": 0.8174590208057255,
+      "ci_low": 0.8172077082318124,
+      "ci_high": 0.8177269976102357,
+      "rise_k": 32.698360834825905,
+      "tau_s": 0.07990081747636606,
+      "t0_s": 0.15475894066440818,
+      "true": 0.818933065097416,
+      "true_note": "effective thermal absorptivity from the energy-balance inversion of the logged temperature; raw absorptivity parameter is 0.850",
+      "systematic_tolerance": 0.00818933065097416,
+      "systematic_note": "1 percent systematic tolerance: the chemical power share varies with temperature, so the step-response model has a small systematic bias",
+      "recovered": true,
+      "method": "scipy curve_fit",
+      "n_points": 600
+    },
+    {
+      "name": "photoacoustic",
+      "quantity": "Gruneisen parameter Gamma",
+      "estimate": 0.4999461867702188,
+      "ci_low": 0.49978798873282626,
+      "ci_high": 0.5000862050327041,
+      "true": 0.5,
+      "recovered": true,
+      "method": "linear regression through the origin on the modulated acoustic channel",
+      "n_points": 500
+    },
+    {
+      "name": "lorentz",
+      "quantity": "Lorentz coupling k_lorentz (N/K/T)",
+      "estimate": 1.001931625375081e-06,
+      "ci_low": 9.929447608745338e-07,
+      "ci_high": 1.0130800860270047e-06,
+      "true": 1e-06,
+      "recovered": true,
+      "method": "linear regression through the origin on displacement vs dT*B",
+      "n_points": 500
+    },
+    {
+      "name": "henry",
+      "quantity": "dkH/dT (mg/L/K)",
+      "estimate": -0.019381075135421245,
+      "ci_low": -0.02298211217740682,
+      "ci_high": -0.016655572730211565,
+      "tau_gas_s": 1.0116141829045002,
+      "bio_base_rate_mg_per_l_s": -0.010412766759639973,
+      "true": -0.02,
+      "true_bio_rate": 0.005,
+      "recovered": true,
+      "method": "scipy curve_fit of the Henry ODE",
+      "n_points": 801
+    },
+    {
+      "name": "pneumatic",
+      "quantity": "nR/V (Pa/K)",
+      "estimate": 332.5392537770324,
+      "ci_low": 332.447312264841,
+      "ci_high": 332.62386588015465,
+      "true": 332.57850472,
+      "recovered": true,
+      "method": "linear regression of gas pressure on temperature",
+      "n_points": 801
+    },
+    {
+      "name": "faraday",
+      "quantity": "Verdet constant V (rad/T/m)",
+      "estimate": 5.0,
+      "ci_low": 5.0,
+      "ci_high": 5.0,
+      "true": 5.0,
+      "recovered": true,
+      "method": "linear regression of derived Faraday rotation on measured field; derived quantity, not an independent measurement",
+      "n_points": 801
+    },
+    {
+      "name": "medium_duality",
+      "quantity": "dn/dc_s (s/m)",
+      "estimate": -0.00016666666666666658,
+      "ci_low": -0.00016666666666666712,
+      "ci_high": -0.00016666666666666574,
+      "true": -0.0001666666666666667,
+      "recovered": true,
+      "method": "linear regression of derived refractive index on derived sound speed; derived quantities, not independent measurements",
+      "n_points": 801
+    }
+  ],
+  "directionality": [
+    {
+      "pair": "optical -> thermal",
+      "method": "Granger causality (statsmodels ssr F-test)",
+      "p_values_by_lag": {
+        "1": 1.1206296787664039e-243,
+        "2": 1.6076834299720546e-199,
+        "3": 2.952700955109518e-163
+      },
+      "best_lag": 1,
+      "best_p": 1.1206296787664039e-243,
+      "direction_found": true
+    },
+    {
+      "pair": "thermal -> acoustic",
+      "method": "Granger causality (statsmodels ssr F-test)",
+      "p_values_by_lag": {
+        "1": 0.5145428390619937,
+        "2": 0.6224480518106448,
+        "3": 0.7292973847942932
+      },
+      "best_lag": 1,
+      "best_p": 0.5145428390619937,
+      "direction_found": false
+    }
+  ],
+  "energy_accounting": {
+    "rows": [
+      [
+        "optical input",
+        5.499500000000094,
+        1.0
+      ],
+      [
+        "reflected (not absorbed)",
+        0.824924999999968,
+        0.1499999999999916
+      ],
+      [
+        "thermal stored",
+        0.1908729801984009,
+        0.03470733343002048
+      ],
+      [
+        "thermal lost to jacket",
+        4.321807823064362,
+        0.7858546818918607
+      ],
+      [
+        "acoustic",
+        0.000564343415937836,
+        0.0001026172226452998
+      ],
+      [
+        "mechanical",
+        1.3336258129882953e-14,
+        2.4249946594931765e-15
+      ],
+      [
+        "chemical",
+        0.021331194546536047,
+        0.0038787516222448734
+      ],
+      [
+        "re-emitted optical",
+        0.14023725000000323,
+        0.025500000000000148
+      ]
+    ],
+    "closure_residual_j": -0.00023859122512703834,
+    "relative_closure_error": 4.3384166765530364e-05,
+    "closes": 1.0,
+    "note": "Accounting check on simulated inputs: the ledger closes by construction of the bookkeeping code. This is a test of the accounting code, not a measurement of physics."
+  }
+}

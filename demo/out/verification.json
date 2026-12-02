@@ -1,0 +1,209 @@
+{
+  "simulated": true,
+  "verification": {
+    "steps": [
+      {
+        "step": 1,
+        "name": "light injection",
+        "check": "mean optical power in steady phase equals lamp power",
+        "value": 10.00005564988934,
+        "expected": 10.0,
+        "passed": true
+      },
+      {
+        "step": 2,
+        "name": "thermal tracking to steady state",
+        "check": "absorber temperature rise approaches P_abs / k_loss",
+        "value": 32.09313814516247,
+        "expected": 34.0,
+        "passed": true
+      },
+      {
+        "step": 3,
+        "name": "photoacoustic excitation (lock-in)",
+        "check": "lock-in R during modulation matches the photoacoustic amplitude",
+        "value": 16.97244895408446,
+        "expected": 17.0,
+        "passed": true
+      },
+      {
+        "step": 4,
+        "name": "thermomagnetic coupling (field sweep)",
+        "check": "peak displacement during the sweep matches Lorentz prediction",
+        "value": 1.772620175846945e-08,
+        "expected": 1.6046569072581237e-08,
+        "passed": true
+      },
+      {
+        "step": 5,
+        "name": "gas response (DO and CO2 vs temperature)",
+        "check": "dissolved oxygen falls as temperature rises (Henry's law sign)",
+        "value": -0.23134799471860212,
+        "expected": "negative",
+        "passed": true
+      },
+      {
+        "step": 6,
+        "name": "mechanical resonance (diaphragm)",
+        "check": "diaphragm resonant frequency from stiffness and mass is positive and finite",
+        "value": 50.32921210448704,
+        "expected": "positive",
+        "passed": true
+      },
+      {
+        "step": 7,
+        "name": "optical re-emission",
+        "check": "re-emitted optical energy equals the re-emission fraction of absorbed energy",
+        "value": 0.14023725000000323,
+        "expected": 0.14023724999998816,
+        "passed": 1.0
+      }
+    ],
+    "energy_accounting": {
+      "rows": [
+        [
+          "optical input",
+          5.499500000000094,
+          1.0
+        ],
+        [
+          "reflected (not absorbed)",
+          0.824924999999968,
+          0.1499999999999916
+        ],
+        [
+          "thermal stored",
+          0.1908729801984009,
+          0.03470733343002048
+        ],
+        [
+          "thermal lost to jacket",
+          4.321807823064362,
+          0.7858546818918607
+        ],
+        [
+          "acoustic",
+          0.000564343415937836,
+          0.0001026172226452998
+        ],
+        [
+          "mechanical",
+          1.3336258129882953e-14,
+          2.4249946594931765e-15
+        ],
+        [
+          "chemical",
+          0.021331194546536047,
+          0.0038787516222448734
+        ],
+        [
+          "re-emitted optical",
+          0.14023725000000323,
+          0.025500000000000148
+        ]
+      ],
+      "closure_residual_j": -0.00023859122512703834,
+      "relative_closure_error": 4.3384166765530364e-05,
+      "closes": 1.0,
+      "note": "Accounting check on simulated inputs: the ledger closes by construction of the bookkeeping code. This is a test of the accounting code, not a measurement of physics."
+    },
+    "phase_coherence_gamma": 0.9119098032244769,
+    "loop_efficiency_simulated": 0.8460620153218813,
+    "loop_efficiency_note": "Simulated loop efficiency from the simulator's own energy partition. It is NOT the article's 61.8 / 12.7 / ~92 percent figures, which are internally inconsistent and UNPROVEN.",
+    "passed": true,
+    "verdict": "PASS"
+  },
+  "controls": [
+    {
+      "scenario": "dark",
+      "description": "lamp off: no signal in any domain",
+      "checks": [
+        {
+          "channel": "AI0",
+          "description": "optical power is zero",
+          "value": 0.0,
+          "expected": 0.0,
+          "passed": true
+        },
+        {
+          "channel": "AI1",
+          "description": "acoustic signal is zero",
+          "value": 0.0,
+          "expected": 0.0,
+          "passed": true
+        },
+        {
+          "channel": "AI3",
+          "description": "sample temperature stays at ambient within the respiration-heat bound",
+          "value": 0.14137166458260708,
+          "expected": 293.15,
+          "passed": true
+        },
+        {
+          "channel": "AI9",
+          "description": "displacement is zero",
+          "value": 0.0,
+          "expected": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "no-absorber",
+      "description": "reflective surface: photoacoustic signal absent",
+      "checks": [
+        {
+          "channel": "AI1",
+          "description": "acoustic signal is zero",
+          "value": 0.0,
+          "expected": 0.0,
+          "passed": true
+        },
+        {
+          "channel": "AI3",
+          "description": "sample temperature stays at ambient within the respiration-heat bound",
+          "value": 0.10369555554098042,
+          "expected": 293.15,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "no-field",
+      "description": "coils off: magnetomechanical and magneto-optical signals absent",
+      "checks": [
+        {
+          "channel": "AI5",
+          "description": "magnetic field is zero",
+          "value": 0.0,
+          "expected": 0.0,
+          "passed": true
+        },
+        {
+          "channel": "AI9",
+          "description": "displacement is zero",
+          "value": 0.0,
+          "expected": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "no-organism",
+      "description": "no organism: biological gas-exchange signal absent",
+      "checks": [
+        {
+          "channel": "AI7",
+          "description": "dissolved oxygen follows Henry's law only (bio rate zero)",
+          "value": 0.0,
+          "expected": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

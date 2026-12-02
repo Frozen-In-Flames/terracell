@@ -1,0 +1,147 @@
+{
+  "sample_id": "terracell-demo-001",
+  "schema_version": "1.0",
+  "simulated": true,
+  "simulated_label": "SIMULATED DATA - no real photon measurements",
+  "chamber": "TerraCell 2 cubic metre sealed chamber",
+  "framework": "AHETF (Aries Hilton Energy Transduction Framework)",
+  "scenario": "full",
+  "seed": 0,
+  "duration_s": 0.8,
+  "hdf5_file": "demo_run.h5",
+  "hdf5_sha256": "bae28ee7ed3335d1332cf6c988b57a364b412b00f911f1aa944dc99a35dab11c",
+  "channels": {
+    "AI0": {
+      "signal": "optical_power_w",
+      "units": "W",
+      "instrument": "Thorlabs PM100D / Newport 843-R power meter"
+    },
+    "AI1": {
+      "signal": "acoustic_pa",
+      "units": "Pa",
+      "instrument": "Bruel and Kjaer 4939 microphone"
+    },
+    "AI2": {
+      "signal": "gas_pressure_pa",
+      "units": "Pa",
+      "instrument": "PCB Piezotronics 106B pressure sensor"
+    },
+    "AI3": {
+      "signal": "sample_temp_k",
+      "units": "K",
+      "instrument": "Omega Type K thermocouple"
+    },
+    "AI4": {
+      "signal": "water_temp_k",
+      "units": "K",
+      "instrument": "Pt100 RTD"
+    },
+    "AI5": {
+      "signal": "magnetic_field_t",
+      "units": "T",
+      "instrument": "Lake Shore 475 gaussmeter"
+    },
+    "AI6": {
+      "signal": "co2_ppm",
+      "units": "ppm",
+      "instrument": "Senseair S8 NDIR CO2 sensor"
+    },
+    "AI7": {
+      "signal": "dissolved_o2_mg_per_l",
+      "units": "mg/L",
+      "instrument": "YSI ProODO dissolved oxygen probe"
+    },
+    "AI8": {
+      "signal": "headspace_o2_pct",
+      "units": "%",
+      "instrument": "electrochemical O2 sensor"
+    },
+    "AI9": {
+      "signal": "displacement_m",
+      "units": "m",
+      "instrument": "Keyence LK-G5000 laser displacement sensor"
+    },
+    "AI10": {
+      "signal": "lockin_x_v",
+      "units": "Pa",
+      "instrument": "Stanford Research SR830 lock-in, X (1 V per Pa in the simulator)"
+    },
+    "AI11": {
+      "signal": "lockin_y_v",
+      "units": "Pa",
+      "instrument": "Stanford Research SR830 lock-in, Y (1 V per Pa in the simulator)"
+    },
+    "AI12": {
+      "signal": "lockin_r_v",
+      "units": "Pa",
+      "instrument": "Stanford Research SR830 lock-in, R (1 V per Pa in the simulator)"
+    },
+    "AI13": {
+      "signal": "lockin_phase_rad",
+      "units": "rad",
+      "instrument": "Stanford Research SR830 lock-in, phase"
+    },
+    "AI14": {
+      "signal": "coil_current_a",
+      "units": "A",
+      "instrument": "Kepco BOP current supply, shunt"
+    },
+    "DIO0": {
+      "signal": "ir_trigger",
+      "units": "bool",
+      "instrument": "FLIR A655sc IR camera trigger"
+    }
+  },
+  "ledger_j": {
+    "e_in_j": 5.499500000000094,
+    "e_absorbed_j": 4.674574999999606,
+    "e_reflected_j": 0.824924999999968,
+    "e_thermal_j": 4.5124422120378105,
+    "e_thermal_stored_j": 0.1908729801984009,
+    "e_thermal_lost_j": 4.321807823064362,
+    "e_acoustic_j": 0.000564343415937836,
+    "e_mechanical_j": 1.3336258129882953e-14,
+    "e_chemical_j": 0.021331194546536047,
+    "e_optical_out_j": 0.14023725000000323,
+    "thermal_residual_j": -0.00023859122495295537,
+    "total_accounted_j": 5.4997385912252215,
+    "closure_residual_j": -0.00023859122512703834
+  },
+  "parameters": {
+    "optical_power_w": 10.0,
+    "absorptivity": 0.85,
+    "reemit_fraction": 0.03,
+    "heat_capacity_j_per_k": 0.02,
+    "loss_coeff_w_per_k": 0.25,
+    "ambient_k": 293.15,
+    "gruneisen": 0.5,
+    "beta_per_k": 0.0002,
+    "pa_coupling_pa_per_w": 20000.0,
+    "modulation_freq_hz": 1000.0,
+    "modulation_depth": 0.9,
+    "field_max_t": 0.05,
+    "k_lorentz_n_per_k_t": 1e-06,
+    "verdet_rad_per_t_m": 5.0,
+    "faraday_path_m": 0.01,
+    "magnetocaloric_k_per_t": 0.02,
+    "coil_constant_t_per_a": 0.005,
+    "do_ref_mg_per_l": 8.0,
+    "dkh_dt_mg_per_l_k": -0.02,
+    "co2_ref_ppm": 400.0,
+    "dco2_dt_ppm_per_k": 3.0,
+    "gas_tau_s": 1.0,
+    "ref_index": 1.0003,
+    "dn_dt_per_k": -0.0001,
+    "sound_speed_ref_m_per_s": 343.0,
+    "dcs_dt_m_per_s_k": 0.6,
+    "gas_volume_m3": 2.0,
+    "gas_moles": 80.0,
+    "stiffness_n_per_m": 100.0,
+    "mass_kg": 0.001,
+    "bio_base_rate_mg_per_l_s": 0.005,
+    "water_volume_l": 0.5,
+    "chemical_energy_j_per_mg_per_l": 14.0,
+    "mic_area_m2": 0.01,
+    "air_density_kg_per_m3": 1.2
+  }
+}
